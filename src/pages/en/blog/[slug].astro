@@ -137,6 +137,14 @@ const fmtDate = (d: Date) =>
           </section>
         )}
 
+        {(category.includes('Health') || category.includes('Pathogen') || category.includes('Disease')) && (
+          <p class="mt-8 text-sm leading-relaxed text-gray-600">
+            Starting from a sign rather than a diagnosis? The
+            <a href="/en/pigeon-health-problems/" class="font-semibold text-brand-700 underline">pigeon health problems guide</a>
+            maps symptoms to the tests that can confirm them.
+          </p>
+        )}
+
         {refs.length > 0 && (
           <section class="mt-10">
             <h2 class="text-2xl font-bold text-gray-900">References</h2>

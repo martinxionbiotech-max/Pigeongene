@@ -1,0 +1,476 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { REVIEWER, REVIEW_DATE_EN } from '../../../data/review';
+
+const title = 'Pigeon Health Problems: Symptoms, Causes and Testing';
+const description =
+  'A practical guide to common pigeon health problems: respiratory, digestive and neurological signs, what qPCR can tell you, and when to call a vet.';
+
+const siteUrl = 'https://senopigeon.com';
+const pageUrl = `${siteUrl}/en/pigeon-health-problems/`;
+
+const hreflang = [
+  { lang: 'en', href: pageUrl },
+  { lang: 'x-default', href: pageUrl },
+];
+
+const symptoms = [
+  {
+    sign: 'Sneezing, nasal discharge, swollen or watery eyes',
+    group: 'Respiratory',
+    detail: 'Herpesvirus, mycoplasma, chlamydia and paramyxovirus overlap here. A single swab can cover the group.',
+    move: 'Isolate the bird, improve ventilation, test a respiratory panel before starting antibiotics.',
+  },
+  {
+    sign: 'Watery, green or bloody droppings; vomiting after basketing',
+    group: 'Digestive',
+    detail: 'Adenovirus, rotavirus, salmonella and paramyxovirus are the usual suspects; feed changes and coccidia also fit.',
+    move: 'Stop training, collect fresh droppings or a cloacal swab, test before treating.',
+  },
+  {
+    sign: 'Twisted neck, circling, inability to stand or pick up grain',
+    group: 'Neurological',
+    detail: 'Paramyxovirus and severe salmonella are the main infectious causes; poisoning and injury can mimic them.',
+    move: 'Isolate, call a veterinarian, and check local rules — Newcastle disease is notifiable in many countries.',
+  },
+  {
+    sign: 'Yellow-white plaques in the mouth, throat or crop',
+    group: 'Oral / crop',
+    detail: 'Trichomoniasis, candidiasis and the diphtheritic form of pigeonpox look alike to the naked eye.',
+    move: 'Swab the lesion edge or flush the crop; test rather than guessing from appearance.',
+  },
+  {
+    sign: 'Feather loss, abnormal feather growth, beak or claw lesions',
+    group: 'Skin / feather',
+    detail: 'Poxvirus, circovirus and ectoparasites produce different patterns but can coexist.',
+    move: 'Check for mites and lice first, then test feather pulp or lesion tissue.',
+  },
+  {
+    sign: 'Weight loss despite normal appetite',
+    group: 'Systemic',
+    detail: 'Circovirus, salmonella, trichomoniasis and worms are common; chronic respiratory disease also fits.',
+    move: 'Weigh weekly, test a combined panel, and have a vet examine the bird.',
+  },
+  {
+    sign: 'Sudden drop in performance, no obvious signs',
+    group: 'Subclinical',
+    detail: 'Low-grade respiratory or enteric infection, poor air quality and overtraining can all present this way.',
+    move: 'Review management first, then run a baseline panel on a small number of birds.',
+  },
+  {
+    sign: 'Sudden death in one or several birds',
+    group: 'Acute',
+    detail: 'Paramyxovirus, acute salmonella, poisoning and heat stress are the priorities until ruled out.',
+    move: 'Do not move birds between lofts; contact a veterinarian and follow local reporting rules.',
+  },
+];
+
+const pathogens = [
+  {
+    group: 'Viruses',
+    items: [
+      { slug: 'ge-yuanhuan-bingdu', name: 'Pigeon circovirus (PiCV)', note: 'Immunosuppression; poor growth and repeated secondary infections in young birds.' },
+      { slug: 'ge-paozhen-bingdu', name: 'Pigeon herpesvirus (PHV)', note: 'Latent in survivors; reactivates under stress, often as conjunctivitis and upper respiratory signs.' },
+      { slug: 'ge-xian-bingdu', name: 'Pigeon adenovirus', note: 'Type I is the classic vomiting and enteritis story after basketing; type II affects the liver.' },
+      { slug: 'ge-dou-bingdu', name: 'Pigeon poxvirus', note: 'Cutaneous and diphtheritic forms; mosquito and contact transmission; lesions are the best sample.' },
+      { slug: 'ge-lunzhuang-bingdu', name: 'Pigeon rotavirus', note: 'A leading cause of diarrhoea and poor growth in juvenile pigeons.' },
+      { slug: 'xinchengyi-bingdu', name: 'Paramyxovirus / Newcastle disease', note: 'Respiratory, digestive and neurological signs; notifiable in many countries.' },
+      { slug: 'ge-duoliu-bingdu', name: 'Pigeon polyomavirus (PiAPV)', note: 'Young and immunosuppressed birds; feather and growth abnormalities.' },
+    ],
+  },
+  {
+    group: 'Bacteria',
+    items: [
+      { slug: 'shamen-shijun', name: 'Salmonella spp.', note: 'Diarrhoea, joint swelling and weight loss; carriers are common and the bacterium is zoonotic.' },
+      { slug: 'yingwure-yiyuanti', name: 'Chlamydia psittaci', note: 'Respiratory and ocular disease; zoonotic, so handle suspect birds with protection.' },
+      { slug: 'zhiyuanti', name: 'Mycoplasma spp.', note: 'Often secondary in chronic respiratory cases; commonly found alongside herpesvirus.' },
+    ],
+  },
+  {
+    group: 'Fungi',
+    items: [
+      { slug: 'baise-nianzhujun', name: 'Candida albicans', note: 'Opportunistic yeast overgrowth after antibiotics or immunosuppression; white oral and crop plaques.' },
+    ],
+  },
+  {
+    group: 'Parasites',
+    items: [
+      { slug: 'ge-maodichong', name: 'Trichomonas gallinae', note: 'Canker: caseous oral lesions, weight loss and transmission at the water bowl.' },
+    ],
+  },
+];
+
+const samples = [
+  { problem: 'Respiratory signs', sample: 'Oropharyngeal or choanal swab; cloacal swab if systemic signs', why: 'The virus or bacterium is shed at the site of entry; one swab can feed a multi-pathogen panel.' },
+  { problem: 'Diarrhoea or vomiting', sample: 'Fresh droppings or a cloacal swab', why: 'Enteric pathogens are shed in faeces; timing matters more than the amount collected.' },
+  { problem: 'Oral plaques', sample: 'Swab from the edge of the lesion, or a crop flush', why: 'Surface swabs can miss organisms embedded in caseous material.' },
+  { problem: 'Feather or skin lesions', sample: 'Feather pulp, a fresh lesion edge or a scab', why: 'Poxvirus and circovirus are detected in affected tissue, not in a random surface swab.' },
+  { problem: 'Systemic or unexplained loss', sample: 'Follow the laboratory protocol for blood or tissue submission', why: 'A veterinarian should decide whether blood, tissue or a combined panel is appropriate.' },
+];
+
+const refs = [
+  { pmid: '35891478', title: 'Pigeon circovirus over three decades of research: bibliometrics, scoping review and perspectives', journal: 'Viruses', year: '2022' },
+  { pmid: '38843610', title: 'Rapid detection of pigeon adenovirus 2 using a TaqMan real-time PCR assay', journal: 'Poultry Science', year: '2024' },
+  { pmid: '36067771', title: 'Pigeon rotavirus A as the cause of systemic infection in juvenile pigeons', journal: 'Avian Pathology', year: '2022' },
+  { pmid: '35866972', title: 'Molecular detection of pigeon paramyxovirus type 1', journal: 'Veterinary Record', year: '2022' },
+  { pmid: '33091215', title: 'Can domestic pigeon be a potential carrier of zoonotic Salmonella?', journal: 'Transboundary and Emerging Diseases', year: '2021' },
+  { pmid: '25244602', title: 'Epidemiology of Chlamydia psittaci infection in racing pigeons and pigeon fanciers in Beijing, China', journal: 'Zoonoses and Public Health', year: '2015' },
+  { pmid: '39035104', title: 'Epidemiological investigation of Trichomonas gallinae in Beijing, China', journal: 'Poultry Science', year: '2024' },
+  { pmid: '38628645', title: 'Effect of Cymbopogon martini essential oil on pigeons infected by Candida albicans', journal: 'Frontiers in Pharmacology', year: '2024' },
+];
+
+const faqs = [
+  {
+    q: 'What are the most common health problems in racing pigeons?',
+    a: 'In practice they fall into four groups: respiratory disease (herpesvirus, mycoplasma, chlamydia, paramyxovirus), digestive disease (adenovirus, rotavirus, salmonella), parasitic and fungal problems (trichomoniasis, candidiasis), and immunosuppressive viral infections such as circovirus. Management factors — air quality, stocking density, feed and water hygiene — often decide whether an exposure becomes an outbreak.',
+  },
+  {
+    q: 'Can I identify the disease from symptoms alone?',
+    a: 'No. Respiratory and digestive signs overlap heavily between pathogens, and several diseases can be present at once. Symptoms tell you which panel to run and whether to isolate the bird; they do not identify the organism. Laboratory detection is what separates the look-alikes.',
+  },
+  {
+    q: 'What does a qPCR test actually detect?',
+    a: 'qPCR detects a specific piece of nucleic acid from the pathogen in the sample. It answers “is this organism present right now”, not “has this bird been exposed before” and not “is this bird immune”. A positive result means the organism was detected; it does not by itself prove that it is causing the signs you see.',
+  },
+  {
+    q: 'If the test is positive, does that mean the pigeon is sick?',
+    a: 'Not necessarily. A bird can carry a pathogen without clinical signs, and vaccinated birds may shed detectable material briefly. The result has to be read with the clinical picture, the sample site, the timing and the age of the bird. Conversely, a negative result does not prove the bird is healthy.',
+  },
+  {
+    q: 'Which sample should I collect?',
+    a: 'Match the sample to the problem: respiratory signs — oropharyngeal or choanal swab; diarrhoea or vomiting — fresh droppings or a cloacal swab; oral plaques — swab from the lesion edge or a crop flush; feather or skin lesions — feather pulp or a fresh lesion edge. If you are unsure, contact the laboratory before collecting, because a poor sample cannot be rescued by a good test.',
+  },
+  {
+    q: 'How often should a loft test?',
+    a: 'There is no single schedule that fits every loft. A practical baseline is before the racing season, before introducing new birds, and whenever a cluster of signs appears. Breeding lofts may add a check before pairing. The results from previous seasons are more useful than a one-off test, because they show what is circulating in your own birds.',
+  },
+  {
+    q: 'Are pigeon diseases contagious to humans?',
+    a: 'Some are zoonotic. Chlamydia psittaci and Salmonella spp. are the two most relevant here, and both can cause illness in people. Wear gloves, avoid dry sweeping of droppings, wash hands after handling birds, and keep suspect birds away from living areas. Anyone with flu-like symptoms after contact with sick pigeons should mention the exposure to a doctor.',
+  },
+  {
+    q: 'When should I call a veterinarian instead of ordering a test?',
+    a: 'Call a veterinarian first for neurological signs, sudden deaths, bloody diarrhoea, severe breathing difficulty, or any suspicion of a notifiable disease such as Newcastle disease. Testing supports a diagnosis; it does not replace an examination, and some conditions need treatment or reporting before a result is available.',
+  },
+];
+
+const articleJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    url: pageUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    inLanguage: 'en',
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+    author: { '@id': `${siteUrl}/#organization` },
+    publisher: { '@id': `${siteUrl}/#organization` },
+    about: [
+      { '@type': 'Thing', name: 'Pigeon health' },
+      { '@type': 'Thing', name: 'Avian infectious disease' },
+      { '@type': 'Thing', name: 'Real-time polymerase chain reaction' },
+    ],
+    citation: refs.map((r) => ({
+      '@type': 'ScholarlyArticle',
+      name: r.title,
+      sameAs: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Pigeon Health Problems', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Pigeon pathogens covered by the SENO 12-pathogen panel',
+    numberOfItems: 12,
+    itemListElement: pathogens.flatMap((g) => g.items).map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: `${siteUrl}/en/pathogens/${p.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout {title} {description} lang="en" canonical="/en/pigeon-health-problems/" {hreflang} jsonLd={articleJsonLd}>
+  <Header />
+
+  <main id="main">
+    <section class="bg-gradient-to-br from-brand-900 to-brand-700 py-16 text-white">
+      <div class="container-x">
+        <nav class="text-sm text-brand-100" aria-label="Breadcrumb">
+          <a href="/en/" class="hover:text-white">Home</a> /
+          <span class="text-white">Pigeon Health Problems</span>
+        </nav>
+        <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-tight md:text-4xl">Pigeon Health Problems: Symptoms, Causes and Testing</h1>
+        <p class="mt-4 max-w-3xl text-lg text-brand-100">
+          A practical map from what you see in the loft to the test that can confirm it — and the limits of each step.
+        </p>
+        <p class="mt-3 text-xs text-brand-200">Reviewed by {REVIEWER} · Last updated {REVIEW_DATE_EN}</p>
+      </div>
+    </section>
+
+    <section class="container-x py-16">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-lg leading-relaxed text-gray-700">
+          Fanciers rarely search for a pathogen name. They search for what they see: a pigeon that is sneezing, throwing up feed, losing weight, or sitting with its head twisted. This guide starts from those signs. It groups the common health problems of racing pigeons, shows which ones look alike, and explains what laboratory testing can and cannot settle.
+        </p>
+        <p class="mt-4 leading-relaxed text-gray-700">
+          It is a triage and testing guide, not a diagnosis. A bird with severe or worsening signs should be examined by a veterinarian; a laboratory result supports that assessment but does not replace it.
+        </p>
+        <div class="mt-6 rounded-xl border border-brand-100 bg-brand-50/60 p-5 text-sm leading-relaxed text-gray-700">
+          <strong>How to use this page.</strong> Find the sign in the table below, note which group it belongs to, and isolate the bird if an infectious cause is plausible. Test before treating when you can: treatment started first makes the result harder to interpret.
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+      <div class="container-x">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-2xl font-bold text-gray-900">Start with the sign, not the disease name</h2>
+          <p class="mt-3 max-w-3xl leading-relaxed text-gray-600">
+            The same pathogen can produce different signs in different birds, and different pathogens can produce the same sign. The table is a starting point for triage, not a key to diagnosis.
+          </p>
+          <div class="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table class="w-full min-w-[860px] text-left text-sm">
+              <thead class="bg-gray-50 text-gray-700">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">What you see</th>
+                  <th class="px-4 py-3 font-semibold">Group</th>
+                  <th class="px-4 py-3 font-semibold">What commonly fits</th>
+                  <th class="px-4 py-3 font-semibold">First move</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                {symptoms.map((s) => (
+                  <tr class="align-top">
+                    <td class="px-4 py-4 font-medium text-gray-900">{s.sign}</td>
+                    <td class="px-4 py-4 text-brand-700">{s.group}</td>
+                    <td class="px-4 py-4 text-gray-600">{s.detail}</td>
+                    <td class="px-4 py-4 text-gray-600">{s.move}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs text-gray-500">
+            Bloody droppings, neurological signs and sudden deaths are emergency signs: contact a veterinarian before sampling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x py-16">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold text-gray-900">The infectious causes a panel can cover</h2>
+        <p class="mt-4 leading-relaxed text-gray-700">
+          The 12-pathogen panel covers the organisms below. Each link goes to the pathogen page with its transmission, signs, sample type and the limits of detection. The notes here are deliberately short — they are there to help you recognise the pattern, not to replace the pathogen page.
+        </p>
+
+        {pathogens.map((group) => (
+          <div class="mt-8">
+            <h3 class="text-lg font-bold text-gray-900">{group.group}</h3>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              {group.items.map((p) => (
+                <a href={`/en/pathogens/${p.slug}/`} class="card block hover:border-brand-300">
+                  <span class="font-semibold text-gray-900">{p.name}</span>
+                  <span class="mt-1 block text-sm leading-relaxed text-gray-600">{p.note}</span>
+                  <span class="mt-2 inline-block text-sm font-medium text-brand-700">Pathogen page →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+      <div class="container-x">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-2xl font-bold text-gray-900">Problems that are not infectious</h2>
+          <p class="mt-4 leading-relaxed text-gray-700">
+            Not every sick pigeon has an infection, and a negative panel is not a dead end. These are the non-infectious explanations worth checking alongside the test result:
+          </p>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900">Feed and water</h3>
+          <p class="mt-2 leading-relaxed text-gray-700">
+            Mouldy grain, a sudden feed change, stale water or an unbalanced mix can produce diarrhoea, poor performance and poor feathering without any pathogen. Check the smell and condition of the grain, clean drinkers daily, and change feed gradually.
+          </p>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900">Air and housing</h3>
+          <p class="mt-2 leading-relaxed text-gray-700">
+            Ammonia and dust irritate the respiratory tract and make an existing infection worse. Overcrowding, poor ventilation and damp litter are common reasons a respiratory problem keeps returning after treatment. Fix the air before blaming the bird.
+          </p>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900">Injury, stress and handling</h3>
+          <p class="mt-2 leading-relaxed text-gray-700">
+            A bird that has been chased, caught badly or transported in a crowded basket may show reluctance to move, poor appetite and weight loss. These signs overlap with systemic infection, so the history matters as much as the test.
+          </p>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900">Age and reproduction</h3>
+          <p class="mt-2 leading-relaxed text-gray-700">
+            Young birds are more susceptible to circovirus, polyomavirus and rotavirus; older carriers may show nothing. Egg binding, poor shell quality and post-laying fatigue are reproductive problems that a pathogen panel will not explain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x py-16">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold text-gray-900">What testing can and cannot tell you</h2>
+        <p class="mt-4 leading-relaxed text-gray-700">
+          qPCR is sensitive, but sensitivity is not the same as certainty. Four limits matter in practice:
+        </p>
+        <ul class="mt-4 space-y-3 text-gray-700">
+          <li><strong>A positive is not a diagnosis.</strong> It means the organism was detected. A carrier, a recently vaccinated bird or a bird with a secondary infection can all test positive without that organism being the cause of the current signs.</li>
+          <li><strong>A negative is not a clean bill of health.</strong> Timing, sample site, low pathogen load and inhibitors in the sample can all produce a negative result in an infected bird.</li>
+          <li><strong>The sample decides the answer.</strong> A respiratory pathogen is best found at the respiratory surface; an enteric pathogen in faeces. A swab from the wrong site can make a good test look useless.</li>
+          <li><strong>Pooling has a cost.</strong> Combining samples saves money but dilutes low-level positives. Ask the laboratory before pooling, especially during an outbreak.</li>
+        </ul>
+        <p class="mt-4 leading-relaxed text-gray-700">
+          For the laboratory side — controls, extraction, reporting — see the <a href="/en/knowledge/pcr-principles/" class="font-semibold text-brand-700 underline">PCR principles page</a> and the <a href="/en/pathogen-testing/" class="font-semibold text-brand-700 underline">12-pathogen testing service</a>.
+        </p>
+
+        <h2 class="mt-12 text-2xl font-bold text-gray-900">Which sample for which problem</h2>
+        <div class="mt-6 overflow-x-auto rounded-xl border border-gray-200">
+          <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="bg-gray-50 text-gray-700">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Problem</th>
+                <th class="px-4 py-3 font-semibold">Sample</th>
+                <th class="px-4 py-3 font-semibold">Why</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              {samples.map((s) => (
+                <tr class="align-top">
+                  <td class="px-4 py-4 font-medium text-gray-900">{s.problem}</td>
+                  <td class="px-4 py-4 text-gray-700">{s.sample}</td>
+                  <td class="px-4 py-4 text-gray-600">{s.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-sm text-gray-600">
+          Detailed collection and shipping instructions are in the <a href="/en/sampling/" class="font-semibold text-brand-700 underline">sampling guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+      <div class="container-x">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-2xl font-bold text-gray-900">Prevention: what actually lowers the risk</h2>
+          <ol class="mt-4 space-y-3 text-gray-700">
+            <li><strong>1. Quarantine every new bird.</strong> Two to three weeks in a separate space, with separate feeders and drinkers, before it meets the group. Test before it moves, not after it arrives.</li>
+            <li><strong>2. Test the baseline, not only the outbreak.</strong> A pre-season panel tells you what is circulating in your own loft; without it, every result is a single data point with no context.</li>
+            <li><strong>3. Protect the water bowl.</strong> Trichomoniasis spreads at shared water; clean and refill drinkers daily and do not let birds from different groups share them.</li>
+            <li><strong>4. Control dust and ammonia.</strong> Good ventilation and dry litter reduce respiratory irritation and the severity of secondary infections.</li>
+            <li><strong>5. Keep introductions and basketing separate.</strong> New birds, returning race birds and breeding stock should not share air space during the first weeks.</li>
+            <li><strong>6. Vaccinate to the local plan.</strong> Which vaccines are available and legal depends on the country; follow the veterinarian's schedule rather than copying another loft's.</li>
+          </ol>
+          <p class="mt-4 leading-relaxed text-gray-700">
+            The <a href="/blog/quarantine-checklist/" class="font-semibold text-brand-700 underline">quarantine checklist</a> turns these points into a step-by-step process.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x py-16">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold text-gray-900">Red flags: call a veterinarian first</h2>
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 p-5 text-sm leading-relaxed text-gray-700">
+          <ul class="space-y-2">
+            <li>• Sudden death, or several birds affected within a few days</li>
+            <li>• Twisted neck, circling, tremor or inability to stand</li>
+            <li>• Bloody diarrhoea or severe dehydration</li>
+            <li>• Open-mouth breathing, gasping or a swollen head</li>
+            <li>• Any suspicion of Newcastle disease or another notifiable disease — follow local reporting rules and do not move birds</li>
+          </ul>
+        </div>
+        <p class="mt-3 text-sm text-gray-600">
+          Chlamydia psittaci and Salmonella spp. are zoonotic. Wear gloves, avoid dry sweeping droppings, and wash hands after handling. Anyone with persistent flu-like symptoms after contact with sick pigeons should mention the exposure to a doctor.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+      <div class="container-x">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-2xl font-bold text-gray-900">Frequently asked questions</h2>
+          <div class="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+            {faqs.map((f) => (
+              <details class="group p-5">
+                <summary class="cursor-pointer list-none font-semibold text-gray-900 marker:hidden">
+                  {f.q}
+                  <span class="float-right text-brand-600 group-open:hidden">+</span>
+                  <span class="float-right hidden text-brand-600 group-open:inline">−</span>
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-gray-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x py-16">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold text-gray-900">References</h2>
+        <ol class="mt-4 space-y-3 text-sm text-gray-700">
+          {refs.map((r) => (
+            <li>
+              <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener" class="font-medium text-brand-700 underline">{r.title}</a>
+              <span class="text-gray-500"> {r.journal} · {r.year} · PMID {r.pmid}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-3 text-xs text-gray-500">
+          These papers support the background and testing principles on this page; they are not claims about kit sensitivity or specificity. The full library is on the <a href="/en/references/" class="underline">references page</a>.
+        </p>
+
+        <div class="mt-10 rounded-xl border border-brand-100 bg-brand-50/60 p-6">
+          <h2 class="text-lg font-bold text-gray-900">Next step: test with a plan</h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-700">
+            If the signs point to an infectious cause, the <a href="/en/pathogen-testing/" class="font-semibold text-brand-700 underline">12-pathogen qPCR panel</a> returns per-pathogen results in 2–3 working days after the sample arrives. Collect the sample that matches the problem, label it clearly, and tell us what you are seeing — the history helps the interpretation.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="/en/pathogen-testing/" class="btn-primary">See the pathogen panel</a>
+            <a href="/en/sampling/" class="btn-outline">Sampling guide</a>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <h2 class="text-lg font-bold text-gray-900">Related reading</h2>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/en/blog/circovirus-immune/" class="font-medium text-brand-700 underline">Pigeon circovirus: immunosuppression explained</a></li>
+            <li><a href="/en/blog/adenovirus-testing/" class="font-medium text-brand-700 underline">Pigeon adenovirus: type I vs type II</a></li>
+            <li><a href="/en/blog/pmv-virus-testing/" class="font-medium text-brand-700 underline">PMV paramyxovirus in racing pigeons</a></li>
+            <li><a href="/en/blog/quarantine-checklist/" class="font-medium text-brand-700 underline">Quarantine checklist for new birds</a></li>
+            <li><a href="/en/blog/report-reading-guide/" class="font-medium text-brand-700 underline">How to read a pigeon DNA test report</a></li>
+            <li><a href="/en/blog/virus-surveillance-plan/" class="font-medium text-brand-700 underline">Building a virus surveillance plan</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
