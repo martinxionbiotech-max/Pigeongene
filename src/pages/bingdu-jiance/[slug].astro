@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { virusTests } from '../../data/viruses';
 import { pathogenRefs } from '../../data/pathogenRefs';
+import { fitClause } from '../../utils/seo';
 
 export function getStaticPaths() {
   return virusTests.map((v) => ({
@@ -16,7 +17,7 @@ const { virus, others } = Astro.props;
 const refs = pathogenRefs[virus.slug] ?? [];
 const title = `${virus.name}检测 | 赛鸽病毒检测`;
 const rawDescription = `${virus.desc} 采用${virus.method}检测${virus.sample}，${virus.detectValue}`;
-const description = rawDescription.length > 140 ? rawDescription.slice(0, 140) + '…' : rawDescription;
+const description = fitClause(rawDescription, 160);
 
 const siteUrl = 'https://senopigeon.com';
 const pageUrl = `${siteUrl}/bingdu-jiance/${virus.slug}/`;

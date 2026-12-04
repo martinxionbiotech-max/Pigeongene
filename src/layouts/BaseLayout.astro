@@ -5,6 +5,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import { counterpartPath } from '../i18n/lang';
+import { fitClause, withBrand } from '../utils/seo';
 
 interface HreflangAlt {
   lang: string;
@@ -60,31 +61,16 @@ const altLinks: HreflangAlt[] = hreflang.length
     })();
 
 const BRAND = isEn ? 'SENO PigeonGene' : 'SENO 赛诺基因检测中心';
-const brandSuffix = ` - ${BRAND}`;
-const MAX_TITLE = 60;
-const hasBrandInTitle = title.includes(BRAND) || /\|\s*SENO\s*$/.test(title);
-const fullTitle = (() => {
-  if (hasBrandInTitle) return title;
-  const withFullBrand = `${title}${brandSuffix}`;
-  if (withFullBrand.length <= MAX_TITLE) return withFullBrand;
-  const withShortBrand = `${title}${isEn ? ' | SENO' : ' | 赛诺'}`;
-  if (withShortBrand.length <= MAX_TITLE) return withShortBrand;
-  // Never silently cut a keyword phrase; page titles are kept <=60 at source.
-  return title;
-})();
+// Display-width aware: 60 CJK glyphs are ~120 columns, which is why the old
+// `.length <= 60` check let 43 Chinese titles through at 70–86 columns.
+const fullTitle = withBrand(title, BRAND, 60);
 
 const CONTENT_DATES = {
   published: isEn ? '2026-10-05' : '2026-08-14',
   modified: '2026-11-24',
 } as const;
 
-const clampMeta = (value: string, max: number) => {
-  if (value.length <= max) return value;
-  const cut = value.slice(0, max);
-  const lastStop = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('；'), cut.lastIndexOf('，'), cut.lastIndexOf('. '));
-  return lastStop > 40 ? cut.slice(0, lastStop + 1) : `${cut.slice(0, max - 1)}…`;
-};
-const metaDescription = clampMeta(description, isEn ? 160 : 120);
+const metaDescription = fitClause(description, 160);
 
 const ORG_AUTHOR = { '@id': `${siteUrl}/#organization` };
 const COMPANY_AUTHOR_RE = /SENO|赛诺|Zhangjiakou/i;

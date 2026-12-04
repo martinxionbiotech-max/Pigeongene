@@ -9,6 +9,7 @@ import { kitDecisionsEn } from '../../../data/kitDecisionsEn';
 import { kitExtraEn } from '../../../data/kitExtraEn';
 import { kitReportEn } from '../../../data/kitReportEn';
 import { KIT_PRICE_TEXT_EN, kitOffers } from '../../../data/pricing';
+import { fitClause } from '../../../utils/seo';
 
 export function getStaticPaths() {
   return dnaKitsEn.map((kit) => ({
@@ -24,9 +25,9 @@ const enPath = `/en/kits/${kit.slug}/`;
 const zhPath = `/shijihe/${kit.slug}/`;
 const pageUrl = `${siteUrl}${enPath}`;
 
-const title = `${kit.shortName} | SENO`;
+const title = kit.shortName.includes('SENO') ? kit.shortName : `${kit.shortName} | SENO`;
 const rawDescription = `${kit.name}: target ${kit.target}, technology ${kit.tech}, format ${kit.spec}. ${kit.intro}`;
-const description = rawDescription.length > 155 ? rawDescription.slice(0, 152) + '…' : rawDescription;
+const description = fitClause(rawDescription, 160);
 
 const hreflang = [
   { lang: 'en', href: pageUrl },

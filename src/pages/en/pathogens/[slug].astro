@@ -4,6 +4,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { virusTestsEn } from '../../../data/virusesEn';
 import { pathogenRefs } from '../../../data/pathogenRefs';
+import { fitClause } from '../../../utils/seo';
 
 export function getStaticPaths() {
   return virusTestsEn.map((v) => ({
@@ -21,7 +22,7 @@ const zhPath = `/bingdu-jiance/${virus.slug}/`;
 const pageUrl = `${siteUrl}${enPath}`;
 
 const title = `${virus.name} Testing | SENO qPCR Panel`;
-const description = virus.desc.length > 150 ? virus.desc.slice(0, 147) + '…' : virus.desc;
+const description = fitClause(virus.seoDescription ?? virus.desc, 160);
 
 const hreflang = [
   { lang: 'en', href: pageUrl },

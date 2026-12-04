@@ -7,6 +7,7 @@ import { kitDetails } from '../../data/kitDetails';
 import { kitNotes } from '../../data/kitNotes';
 import { kitDecisions } from '../../data/kitDecisions';
 import { KIT_PRICE_TEXT_ZH, kitOffers } from '../../data/pricing';
+import { clampText, fitClause } from '../../utils/seo';
 
 export function getStaticPaths() {
   return dnaKits.map((kit) => ({
@@ -22,7 +23,7 @@ const pageUrl = `${siteUrl}/shijihe/${kit.slug}/`;
 
 const title = `${kit.name} | 禽类分子诊断试剂盒`;
 const rawDescription = `${kit.name}（${kit.en}）：检测目标 ${kit.target}，技术 ${kit.tech}，规格 ${kit.spec}。${kit.intro}`;
-const description = rawDescription.length > 150 ? rawDescription.slice(0, 150) + '…' : rawDescription;
+const description = fitClause(rawDescription, 160);
 
 const productJsonLd = [
   {

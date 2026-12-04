@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { geneMarkers } from '../../data/genes';
+import { clampText, displayWidth, fitClause } from '../../utils/seo';
 import { geneEvidence } from '../../data/geneEvidence';
 import { geneDecisions } from '../../data/geneDecisions';
 
@@ -18,9 +19,12 @@ const { gene } = Astro.props;
 const siteUrl = 'https://senopigeon.com';
 const pageUrl = `${siteUrl}/jiyin-jiance/${gene.code.toLowerCase()}/`;
 
-const title = `${gene.name}（${gene.code}）基因位点 | 赛鸽基因检测`;
+const fullGeneTitle = `${gene.name}（${gene.code}）基因位点 | 赛鸽基因检测`;
+// Long Chinese gene names (CASK) push the title past 60 display columns; the code
+// still identifies the page, and the H1 keeps the full name.
+const title = displayWidth(fullGeneTitle) > 60 ? `${gene.code} ${gene.name} 基因位点` : fullGeneTitle;
 const rawDescription = `${gene.name}（${gene.code}，${gene.en}）：${gene.function} ${gene.association}`;
-const description = rawDescription.length > 150 ? rawDescription.slice(0, 150) + '…' : rawDescription;
+const description = fitClause(rawDescription, 160);
 
 const evidence = geneEvidence[gene.code] ?? { grade: 'D', note: '证据有限，需谨慎解读。' };
 const decision = geneDecisions[gene.code] ?? '';

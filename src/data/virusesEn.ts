@@ -16,6 +16,7 @@ export interface VirusEn {
   incubation: string;
   diagnosis: string;
   treatment: string;
+  seoDescription?: string;
 }
 
 export const virusTestsEn: VirusEn[] = [
@@ -28,6 +29,7 @@ export const virusTestsEn: VirusEn[] = [
     method: 'Real-time fluorescent PCR (qPCR)',
     turnaround: '2–3 working days',
     desc: 'An immunosuppressive virus and a core surveillance target in loft health management. It depresses immunity and opens the door to secondary bacterial, fungal and viral infections.',
+    seoDescription: 'An immunosuppressive virus and a core surveillance target in loft health management; it depresses immunity and opens the door to secondary infections.',
     transmission: 'Spread mainly by direct contact, respiratory droplets and contaminated feed, drinking water and environment; the hen can also transmit the virus vertically to squabs via the egg.',
     harm: 'Causes severe immunosuppression, markedly increasing susceptibility to multiple pathogens and predisposing the bird to secondary bacterial, fungal and viral infection. It leads to stunted growth and wasting in young pigeons and a clear rise in rearing-period mortality.',
     detectValue: 'Early screening of flock immune status and timely identification of silently infected birds, providing a basis for vaccination and isolation or culling decisions, and preventing the knock-on losses caused by secondary infection.',
