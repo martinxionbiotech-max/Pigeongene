@@ -2,9 +2,11 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
+import { virusTestsEn } from '../../../data/virusesEn';
+import { pathogenRefs } from '../../../data/pathogenRefs';
 
-const title = 'Scientific References | Racing Pigeon Gene Research';
-const description = 'Published pigeon research on candidate genes linked to racing performance, including MSTN, DRD4, LDHA and CRY1, with citations for the markers we test.';
+const title = 'Scientific References | Pigeon Gene & Pathogen Testing';
+const description = 'Published research behind our gene and pathogen panels: MSTN, DRD4, LDHA, CRY1 and common pigeon pathogens, each with a checkable PMID or DOI.';
 
 const siteUrl = 'https://senopigeon.com';
 
@@ -108,6 +110,30 @@ const hreflang = [
           <p class="mt-3 text-sm leading-relaxed text-gray-600">{r.summary}</p>
         </div>
       ))}
+    </div>
+
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold text-gray-900">Pathogen and testing references</h2>
+      <p class="mt-3 leading-relaxed text-gray-600">
+        These papers support the background, transmission and testing principles on each pathogen page. Every entry can be checked by PMID on PubMed. They are not claims about kit sensitivity or specificity.
+      </p>
+      <div class="mt-6 grid gap-4">
+        {virusTestsEn.filter((v) => (pathogenRefs[v.slug] ?? []).length > 0).map((v) => (
+          <div class="card">
+            <h3 class="text-lg font-bold text-gray-900">
+              {v.name} <span class="text-sm font-normal text-gray-500">{v.en}</span>
+            </h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              {pathogenRefs[v.slug].map((r) => (
+                <li>
+                  <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener" class="font-medium text-brand-700 underline">{r.title}</a>
+                  <span class="text-gray-500"> — {r.journal} · {r.year} · PMID {r.pmid}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
 
     <div class="mt-10 rounded-xl border border-gray-200 bg-gray-50 p-6 text-sm text-gray-600">

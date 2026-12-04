@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { blogDeepDives } from '../../data/blogDeepDives';
 import { blogDeepDiveExtra } from '../../data/blogDeepDiveExtra';
 import { blogExtras } from '../../data/blogExtras';
+import { blogRefs } from '../../data/blogRefs';
+import { REVIEWER } from '../../data/review';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
@@ -27,6 +29,7 @@ const postLang = lang || 'zh-CN';
 
 const siteUrl = 'https://senopigeon.com';
 const pageUrl = `${siteUrl}/blog/${post.id}/`;
+const refs = blogRefs[post.id] ?? [];
 
 // Only advertise an English alternate when a real English page will be built.
 const blogEnPosts = await getCollection('blog-en');
@@ -114,6 +117,8 @@ const fmtDate = (d: Date) =>
           <time datetime={pubDate.toISOString()}>{fmtDate(pubDate)}</time>
           <span aria-hidden="true">·</span>
           <span>{category}</span>
+          <span aria-hidden="true">·</span>
+          <span>审阅：{REVIEWER}</span>
         </div>
       </div>
     </section>
@@ -138,6 +143,21 @@ const fmtDate = (d: Date) =>
             <h2 class="text-2xl font-bold text-gray-900">{deep.heading}</h2>
             {deep.body.map((p) => <p class="mt-4 leading-relaxed text-gray-700">{p}</p>)}
             {closing && <p class="mt-4 leading-relaxed text-gray-700">{closing}</p>}
+          </section>
+        )}
+
+        {refs.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold text-gray-900">参考文献</h2>
+            <ol class="mt-4 space-y-3 text-sm text-gray-700">
+              {refs.map((r) => (
+                <li>
+                  <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener" class="font-medium text-brand-700 underline">{r.title}</a>
+                  <span class="text-gray-500"> {r.journal} · {r.year} · PMID {r.pmid}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-3 text-xs text-gray-500">以上文献支持本文的背景与检测原理，不代表对产品性能的声明。</p>
           </section>
         )}
 

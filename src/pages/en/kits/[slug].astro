@@ -7,6 +7,7 @@ import { kitDetailsEn } from '../../../data/kitDetailsEn';
 import { kitNotesEn } from '../../../data/kitNotesEn';
 import { kitDecisionsEn } from '../../../data/kitDecisionsEn';
 import { kitFieldNotesEn } from '../../../data/kitFieldNotesEn';
+import { REVIEWER, REVIEW_DATE_EN } from '../../../data/review';
 import { kitExtraEn } from '../../../data/kitExtraEn';
 import { kitReportEn } from '../../../data/kitReportEn';
 import { KIT_PRICE_TEXT_EN, kitOffers } from '../../../data/pricing';
@@ -96,6 +97,7 @@ const resultText = isSexKit
       <h1 class="mt-4 text-3xl font-bold md:text-4xl">{kit.name}</h1>
       <p class="mt-3 text-sm text-brand-200">{kit.target}</p>
       <span class="mt-4 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{kit.category}</span>
+      <p class="mt-3 text-xs text-brand-200">Reviewed by {REVIEWER} · Last updated {REVIEW_DATE_EN}</p>
     </div>
   </section>
 
@@ -162,6 +164,7 @@ const resultText = isSexKit
           <p class="mt-4 border-t border-gray-200 pt-4 text-sm text-gray-700">
             <span class="font-semibold text-gray-900">Price:</span> {KIT_PRICE_TEXT_EN}
           </p>
+          <p class="mt-1 text-xs text-gray-500">The range covers different formats and targets; a written quotation confirms the final price.</p>
           <a href="/en/contact/" class="btn-primary mt-6 w-full">Enquire about purchase</a>
         </div>
 

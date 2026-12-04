@@ -7,6 +7,7 @@ import { kitDetails } from '../../data/kitDetails';
 import { kitNotes } from '../../data/kitNotes';
 import { kitDecisions } from '../../data/kitDecisions';
 import { kitFieldNotes } from '../../data/kitFieldNotes';
+import { REVIEWER, REVIEW_DATE_ZH } from '../../data/review';
 import { KIT_PRICE_TEXT_ZH, kitOffers } from '../../data/pricing';
 import { clampText, fitClause } from '../../utils/seo';
 
@@ -85,6 +86,7 @@ const resultText = isSexKit
       <h1 class="mt-4 text-3xl font-bold md:text-4xl">{kit.name}</h1>
       <p class="mt-3 text-sm text-brand-200">{kit.en}</p>
       <span class="mt-4 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{kit.category}</span>
+      <p class="mt-3 text-xs text-brand-200">审核：{REVIEWER} · 最后更新：{REVIEW_DATE_ZH}</p>
     </div>
   </section>
 
@@ -141,6 +143,7 @@ const resultText = isSexKit
           <p class="mt-4 border-t border-gray-200 pt-4 text-sm text-gray-700">
             <span class="font-semibold text-gray-900">价格：</span> {KIT_PRICE_TEXT_ZH}
           </p>
+          <p class="mt-1 text-xs text-gray-500">区间覆盖不同规格与检测靶标；正式报价以书面报价单为准。</p>
           <a href="/lianxi/" class="btn-primary mt-6 w-full">咨询采购</a>
         </div>
 

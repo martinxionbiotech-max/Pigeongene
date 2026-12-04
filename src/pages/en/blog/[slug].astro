@@ -4,6 +4,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { blogDeepDivesEn } from '../../../data/blogDeepDivesEn';
 import { blogDeepDiveExtraEn } from '../../../data/blogDeepDiveExtraEn';
 import { blogExtrasEn } from '../../../data/blogExtrasEn';
+import { blogRefs } from '../../../data/blogRefs';
+import { REVIEWER } from '../../../data/review';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 
@@ -32,6 +34,7 @@ const { title, description, pubDate, category, tags, author, authorRole, updated
 const siteUrl = 'https://senopigeon.com';
 const enPath = `/en/blog/${post.id}/`;
 const pageUrl = `${siteUrl}${enPath}`;
+const refs = blogRefs[post.id] ?? [];
 
 // A translated post has a Chinese original at the same slug; a hand-written English
 // post has none, so it must not advertise a dead zh-CN alternate (x-default stays self).
@@ -105,6 +108,8 @@ const fmtDate = (d: Date) =>
           <time datetime={pubDate.toISOString()}>{fmtDate(pubDate)}</time>
           <span aria-hidden="true">·</span>
           <span>{category}</span>
+          <span aria-hidden="true">·</span>
+          <span>Reviewed by {REVIEWER}</span>
         </div>
       </div>
     </section>
@@ -129,6 +134,21 @@ const fmtDate = (d: Date) =>
             <h2 class="text-2xl font-bold text-gray-900">{deep.heading}</h2>
             {deep.body.map((p) => <p class="mt-4 leading-relaxed text-gray-700">{p}</p>)}
             {closing && <p class="mt-4 leading-relaxed text-gray-700">{closing}</p>}
+          </section>
+        )}
+
+        {refs.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold text-gray-900">References</h2>
+            <ol class="mt-4 space-y-3 text-sm text-gray-700">
+              {refs.map((r) => (
+                <li>
+                  <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener" class="font-medium text-brand-700 underline">{r.title}</a>
+                  <span class="text-gray-500"> {r.journal} · {r.year} · PMID {r.pmid}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-3 text-xs text-gray-500">These papers support the background and testing principles discussed here; they are not claims about kit performance.</p>
           </section>
         )}
 
