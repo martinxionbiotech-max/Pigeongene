@@ -6,6 +6,8 @@ import { geneMarkers } from '../../data/genes';
 import { clampText, displayWidth, fitClause } from '../../utils/seo';
 import { geneEvidence } from '../../data/geneEvidence';
 import { geneDecisions } from '../../data/geneDecisions';
+import { geneInterpretation } from '../../data/geneInterpretation';
+import { geneDeepDive } from '../../data/geneDeepDive';
 
 export function getStaticPaths() {
   return geneMarkers.map((g) => ({
@@ -28,6 +30,8 @@ const description = fitClause(rawDescription, 160);
 
 const evidence = geneEvidence[gene.code] ?? { grade: 'D', note: '证据有限，需谨慎解读。' };
 const decision = geneDecisions[gene.code] ?? '';
+const interpretation = geneInterpretation[gene.code] ?? '';
+const deepDive = geneDeepDive[gene.code] ?? '';
 const pmid = gene.reference.match(/PMID:\s*(\d+)/)?.[1];
 const doiMatch = gene.reference.match(/DOI:\s*([^\s;；|]+)/)?.[1];
 const doi = doiMatch ? doiMatch.replace(/[;；].*$/, '') : undefined;
@@ -110,9 +114,8 @@ const related = geneMarkers.filter((g) => g.code !== gene.code);
         {decision && <p class="mt-3 rounded-lg border border-brand-100 bg-brand-50/60 p-4 text-sm leading-relaxed text-gray-700">{decision}</p>}
 
         <h2 class="mt-10 text-2xl font-bold text-gray-900">如何解读这个位点</h2>
-        <p class="mt-4 leading-relaxed text-gray-700">
-          先看基因型与检测方法，再看证据等级和适用边界；单个位点只能作为育种参考，不能替代赛绩、血统、健康与训练记录。若报告未标注证据等级，按较低等级解读，不要据此做淘汰或高价交易决定。
-        </p>
+        <p class="mt-4 leading-relaxed text-gray-700">{interpretation}</p>
+        {deepDive && <p class="mt-3 leading-relaxed text-gray-700">{deepDive}</p>}
 
         <h2 class="mt-10 text-2xl font-bold text-gray-900">参考文献</h2>
         <ul class="mt-4 space-y-2 text-gray-700">
@@ -124,7 +127,7 @@ const related = geneMarkers.filter((g) => g.code !== gene.code);
         <div class="mt-10 rounded-lg bg-accent-500/10 p-6">
           <h2 class="text-xl font-bold text-gray-900">⚠️ 科学边界</h2>
           <p class="mt-3 leading-relaxed text-gray-700">
-            基因检测提供的是<b>遗传倾向的概率性信息</b>，而非成绩预测。赛鸽的实际表现受基因、训练、营养、健康与环境等多因素共同作用。单一位点的效应有限，请结合多个性能基因位点与赛绩、血统综合评估。详见
+            基因检测提供的是<b>遗传倾向的概率性信息</b>，而非成绩预测；单一位点效应有限，请结合赛绩、血统、健康与训练记录综合评估。详见
             <a href="/mianze-shengming/" class="font-semibold text-brand-700 underline">免责声明</a>。
           </p>
         </div>

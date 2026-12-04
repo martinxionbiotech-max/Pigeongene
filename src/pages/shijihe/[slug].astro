@@ -6,6 +6,7 @@ import { dnaKits } from '../../data/kits';
 import { kitDetails } from '../../data/kitDetails';
 import { kitNotes } from '../../data/kitNotes';
 import { kitDecisions } from '../../data/kitDecisions';
+import { kitFieldNotes } from '../../data/kitFieldNotes';
 import { KIT_PRICE_TEXT_ZH, kitOffers } from '../../data/pricing';
 import { clampText, fitClause } from '../../utils/seo';
 
@@ -59,13 +60,14 @@ const related = dnaKits.filter((k) => k.category === kit.category && k.slug !== 
 const detail = kitDetails[kit.slug] ?? kit.intro;
 const notes = kitNotes[kit.slug] ?? '';
 const decision = kitDecisions[kit.slug] ?? '';
+const fieldNotes = kitFieldNotes[kit.slug] ?? '';
 const isSexKit = kit.category === '性别鉴定';
 const sampleText = isSexKit
-  ? '羽毛（带完整羽根）、血卡或口腔拭子；DNA 稳定，干燥保存即可，具体以说明书为准。'
-  : '喉/泄殖腔拭子、粪便或病变组织等，按靶标和说明书采集；样本应单独密封、清晰编号并按说明温度尽快寄送。';
+  ? '羽毛（带完整羽根）、血卡或口腔拭子；干燥保存即可，具体以说明书为准。'
+  : '喉/泄殖腔拭子、粪便或病变组织，按说明书采集，单独密封、编号并尽快寄送。';
 const resultText = isSexKit
-  ? '根据荧光信号与内参判断 Z/W 片段差异；结果应结合样本质量与物种信息解读。具体判读阈值以批次说明书为准；本页不写未经验证的灵敏度/特异性数字。'
-  : '根据荧光曲线、Ct 值与内参判断目标核酸是否存在；阳性不等于临床发病，阴性也不能完全排除感染。具体判读阈值以批次说明书为准；本页不写未经验证的 LoD/灵敏度数字。';
+  ? '按荧光信号与内参判断 Z/W 片段差异，并结合样本质量与物种信息解读；阈值以批次说明书为准。'
+  : '按荧光曲线、Ct 值与内参判读；阳性不等于临床发病，阴性不能完全排除感染。阈值以批次说明书为准。';
 ---
 
 <BaseLayout {title} {description} canonical={`/shijihe/${kit.slug}/`} jsonLd={productJsonLd}>
@@ -97,13 +99,20 @@ const resultText = isSexKit
         {notes && <p class="mt-3 leading-relaxed text-gray-700">{notes}</p>}
         {decision && <p class="mt-3 rounded-lg border border-brand-100 bg-brand-50/60 p-4 text-sm leading-relaxed text-gray-700"><strong>适用判断：</strong>{decision}</p>}
 
+        {fieldNotes && (
+          <>
+            <h2 class="mt-10 text-2xl font-bold text-gray-900">识别与鉴别要点</h2>
+            <p class="mt-4 leading-relaxed text-gray-700">{fieldNotes}</p>
+          </>
+        )}
+
         <h2 class="mt-10 text-2xl font-bold text-gray-900">样本类型与保存</h2>
         <p class="mt-4 leading-relaxed text-gray-700">{sampleText}</p>
 
         <h2 class="mt-10 text-2xl font-bold text-gray-900">结果判读与局限</h2>
         <p class="mt-4 leading-relaxed text-gray-700">{resultText}</p>
         <p class="mt-3 leading-relaxed text-gray-700">
-          试剂盒仅供科研与专业检测使用，不用于人体诊断；检测结果应由专业兽医或实验室人员结合临床、采样质量与流行病学综合判读。详见
+          仅供科研与专业检测使用，不用于人体诊断；结果需由兽医或实验室人员结合临床判读。详见
           <a href="/mianze-shengming/" class="font-semibold text-brand-600 hover:underline">免责声明</a>。
         </p>
       </div>
@@ -135,12 +144,6 @@ const resultText = isSexKit
           <a href="/lianxi/" class="btn-primary mt-6 w-full">咨询采购</a>
         </div>
 
-        <div class="card bg-accent-500/10">
-          <h3 class="text-lg font-semibold text-gray-900">温馨提示</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-600">
-            试剂盒仅供科研与专业检测使用，检测结果应由专业兽医或实验室人员结合临床综合判读。样本采集与操作请严格遵循说明，避免交叉污染。
-          </p>
-        </div>
       </aside>
     </div>
   </section>
