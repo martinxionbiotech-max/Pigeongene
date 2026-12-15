@@ -4,9 +4,9 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { REVIEWER, REVIEW_DATE_EN } from '../../../data/review';
 
-const title = 'Pigeon Health Problems: Symptoms, Causes and Testing';
+const title = 'Sick Pigeon Symptoms: Triage, Causes & When to Test';
 const description =
-  'A practical guide to common pigeon health problems: respiratory, digestive and neurological signs, what qPCR can tell you, and when to call a vet.';
+  'A symptom-first triage guide for racing pigeons: respiratory, digestive, neurological and skin signs, the diseases they overlap with, and when testing helps.';
 
 const siteUrl = 'https://senopigeon.com';
 const pageUrl = `${siteUrl}/en/pigeon-health-problems/`;
@@ -194,7 +194,7 @@ const articleJsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` },
-      { '@type': 'ListItem', position: 2, name: 'Pigeon Health Problems', item: pageUrl },
+      { '@type': 'ListItem', position: 2, name: 'Sick Pigeon Symptoms', item: pageUrl },
     ],
   },
   {
@@ -220,9 +220,9 @@ const articleJsonLd = [
       <div class="container-x">
         <nav class="text-sm text-brand-100" aria-label="Breadcrumb">
           <a href="/en/" class="hover:text-white">Home</a> /
-          <span class="text-white">Pigeon Health Problems</span>
+          <span class="text-white">Sick Pigeon Symptoms</span>
         </nav>
-        <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-tight md:text-4xl">Pigeon Health Problems: Symptoms, Causes and Testing</h1>
+        <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-tight md:text-4xl">Sick Pigeon Symptoms: Triage, Causes & When to Test</h1>
         <p class="mt-4 max-w-3xl text-lg text-brand-100">
           A practical map from what you see in the loft to the test that can confirm it — and the limits of each step.
         </p>
@@ -237,6 +237,9 @@ const articleJsonLd = [
         </p>
         <p class="mt-4 leading-relaxed text-gray-700">
           It is a triage and testing guide, not a diagnosis. A bird with severe or worsening signs should be examined by a veterinarian; a laboratory result supports that assessment but does not replace it.
+        </p>
+        <p class="mt-4 leading-relaxed text-gray-700">
+          For the disease-by-disease index of all 12 pathogens, see the <a href="https://health.senopigeon.com/en/diseases/" class="font-semibold text-brand-700 underline">pigeon health problems</a> encyclopedia on PigeonGene Health.
         </p>
         <div class="mt-6 rounded-xl border border-brand-100 bg-brand-50/60 p-5 text-sm leading-relaxed text-gray-700">
           <strong>How to use this page.</strong> Find the sign in the table below, note which group it belongs to, and isolate the bird if an infectious cause is plausible. Test before treating when you can: treatment started first makes the result harder to interpret.
