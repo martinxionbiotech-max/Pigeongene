@@ -1,7 +1,9 @@
 # Pillar + Cluster plan: “pigeon health problems”
 
-GSC signal: query **pigeon health problems** → **383 impressions, 0 clicks**.
+GSC signal: query **pigeon health problems** → **7,046 impressions, 0 clicks**.
 The site already ranks for the query somewhere, but no page is written to satisfy it, and no title matches it. This plan builds one pillar page for the query and a symptom-led cluster around it.
+
+> **Update 2026-12-15 (GSC landing-page mapping):** the query is split across five URLs. `health.senopigeon.com/en/diseases/` receives 5,442 impressions, the main pillar `/en/pigeon-health-problems/` 1,270, health home 470, `/en/guides/symptoms/` 142 and `/en/guides/diagnostics/` 110. The health disease index is therefore retargeted to own the broad query; the main pillar is repositioned as the symptom-triage/long-tail page and links to the health index. See the health repository for the title/H1/content change.
 
 ---
 
@@ -34,7 +36,7 @@ Target query set:
 ## 2. Pillar page (built)
 
 - **URL**: `/en/pigeon-health-problems/`
-- **Title**: Pigeon Health Problems: Symptoms, Causes and Testing (52 display columns)
+- **Title**: Sick Pigeon Symptoms: Triage, Causes & When to Test
 - **H1**: same as title
 - **Length**: ~2,270 words, 15 H2 sections
 - **Angle**: symptom → likely group → first move → test → limits. It is a triage and testing guide, not a disease encyclopedia.
