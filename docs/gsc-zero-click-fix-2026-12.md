@@ -52,3 +52,27 @@
 - `health.senopigeon.com/en/diseases/` 的**平均排名**与 CTR
 - `research.senopigeon.com/en/research/homing/` 的平均排名
 - 若平均排名仍 > 20：下一步是外链/被引用，而不是继续加字
+
+## 2026-12-19 追加：回查 + 编辑观点 + 情景推演
+
+按 `simulation-evaluation-writing` 的「嵌入既有站点」规则补了两节（每页 1 节 Desk simulation + 1 节 Our view）：
+
+- `health.pigeongene` commit `b698905`：`/en/diseases/` 加
+  **Desk simulation: how many birds does a loft need to test?**
+  （P = 1 − (1 − p)^k；参数表 + 敏感性 + 局限）与 **Our view**（立场 / 披露 / 反例）。
+- `research.pigeongene` commit `c554457`：`/en/research/homing/` 加
+  **Desk simulation: how fast does selection move homing ability?**
+  （R = h²·i·σ，i 取 1.27 / 1.76 / 2.06）与 **Our view**。
+
+### 推演给出的结论
+
+- 疾病索引：60 只鸽、5% 带菌时，随机抽 10 只「至少检出 1 只」的概率 40.1%；要 95% 把握需 59 只。
+  → 小样本阴性不能当「鸽舍清干净了」；查个体就测病鸟，查群体就得测大比例或反复测。
+- homing：即使按宽厚的 h² = 0.2、选前 10%（i = 1.76），一代只移动 0.35 σ；5 代约 1.76 σ。
+  → 选择有效但慢，单基因检测不可能替代系谱 + 赛绩。
+
+### 回查结果
+
+- 12 行「at a glance」表的 Sample / Test 与 12 个病害页 `Diagnosis and testing` 逐行对齐（12/12）。
+- 7 病毒 + 3 细菌 + 1 真菌 + 1 寄生虫 = 12；FAQ schema 10 题与可见 FAQ 一致。
+- 推演数字用 `statistics.NormalDist` 与 `math.log` 复算，与正文一致。
