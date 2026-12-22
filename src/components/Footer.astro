@@ -25,9 +25,9 @@ const isEn = isEnglishPath(Astro.url.pathname);
       <div class="mt-6">
         <h2 class="text-sm font-semibold text-gray-900">{isEn ? 'Ecosystem sub-sites' : '生态子站'}</h2>
         <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600">
-          <li><a href="https://genetics.senopigeon.com" target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Genetics Knowledge Base →' : '遗传知识库 →'}</a></li>
-          <li><a href="https://health.senopigeon.com" target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Health Knowledge Base →' : '健康知识库 →'}</a></li>
-          <li><a href="https://research.senopigeon.com" target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Research Center →' : '科研中心 →'}</a></li>
+          <li><a href={isEn ? "https://genetics.senopigeon.com/en/" : "https://genetics.senopigeon.com/"} target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Genetics Knowledge Base →' : '遗传知识库 →'}</a></li>
+          <li><a href={isEn ? "https://health.senopigeon.com/en/" : "https://health.senopigeon.com/"} target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Health Knowledge Base →' : '健康知识库 →'}</a></li>
+          <li><a href={isEn ? "https://research.senopigeon.com/en/" : "https://research.senopigeon.com/"} target="_blank" rel="noopener" class="hover:text-brand-600">{isEn ? 'Research Center →' : '科研中心 →'}</a></li>
         </ul>
       </div>
     </div>

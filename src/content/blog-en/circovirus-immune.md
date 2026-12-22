@@ -74,5 +74,5 @@ Screening a flock for circovirus helps fanciers:
 
 ## Further Reading
 
-- [Pigeon circovirus pathogen encyclopedia](https://health.senopigeon.com/diseases/ge-yuanhuan-bingdu/) — mechanisms of immunosuppression and control points
-- [Disease prevention guide](https://health.senopigeon.com/guides/prevention/) — combining surveillance, immunization and management
+- [Pigeon circovirus pathogen encyclopedia](https://health.senopigeon.com/en/diseases/ge-yuanhuan-bingdu/) — mechanisms of immunosuppression and control points
+- [Disease prevention guide](https://health.senopigeon.com/en/guides/prevention/) — combining surveillance, immunization and management

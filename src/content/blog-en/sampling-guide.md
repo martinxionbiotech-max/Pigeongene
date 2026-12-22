@@ -73,4 +73,4 @@ Common failure scenarios and what to do instead:
 ## Further Reading
 
 - [Sampling Guide Service Page](/en/sampling/) — laboratory-accepted sampling rules and shipping requirements
-- [Diagnostics Guide](https://health.senopigeon.com/guides/diagnostics/) — sample types matched to testing methods
+- [Diagnostics Guide](https://health.senopigeon.com/en/guides/diagnostics/) — sample types matched to testing methods

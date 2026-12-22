@@ -60,5 +60,5 @@ Learn about our [racing pigeon virus testing](/en/pathogen-testing/) service —
 
 ## Further Reading
 
-- [Newcastle Disease Pathogen Encyclopedia](https://health.senopigeon.com/diseases/xinchengyi-bingdu/) — transmission routes and differential diagnosis
-- [Vaccination Guide](https://health.senopigeon.com/guides/vaccination/) — immunisation schedules and antibody monitoring
+- [Newcastle Disease Pathogen Encyclopedia](https://health.senopigeon.com/en/diseases/xinchengyi-bingdu/) — transmission routes and differential diagnosis
+- [Vaccination Guide](https://health.senopigeon.com/en/guides/vaccination/) — immunisation schedules and antibody monitoring

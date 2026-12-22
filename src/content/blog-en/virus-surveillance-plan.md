@@ -70,5 +70,5 @@ The case makes two points: **having no signs does not mean not carrying the path
 
 ## Further Reading
 
-- [Disease Prevention Guide](https://health.senopigeon.com/guides/prevention/) — principles for designing a surveillance plan
-- [Biosecurity Guide](https://health.senopigeon.com/guides/biosecurity/) — practical detail on isolation, disinfection and control
+- [Disease Prevention Guide](https://health.senopigeon.com/en/guides/prevention/) — principles for designing a surveillance plan
+- [Biosecurity Guide](https://health.senopigeon.com/en/guides/biosecurity/) — practical detail on isolation, disinfection and control

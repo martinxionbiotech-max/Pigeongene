@@ -74,5 +74,5 @@ The key to preventing adenovirus is **lowering stress + biosecurity**:
 
 ## Further Reading
 
-- [Pigeon adenovirus pathogen encyclopedia](https://health.senopigeon.com/diseases/ge-xian-bingdu/) — pathogen features, differential diagnosis and testing methods
-- [Diagnostic methods guide](https://health.senopigeon.com/guides/diagnostics/) — the scientific path from signs to confirmation
+- [Pigeon adenovirus pathogen encyclopedia](https://health.senopigeon.com/en/diseases/ge-xian-bingdu/) — pathogen features, differential diagnosis and testing methods
+- [Diagnostic methods guide](https://health.senopigeon.com/en/guides/diagnostics/) — the scientific path from signs to confirmation

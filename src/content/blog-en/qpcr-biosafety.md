@@ -61,5 +61,5 @@ SENO testing is intended for racing pigeons and other birds (avian, veterinary u
 
 ## Further Reading
 
-- [PCR Testing Guide](https://health.senopigeon.com/guides/pcr-testing/) — principles, workflow and quality control system
-- [Biosecurity Guide](https://health.senopigeon.com/guides/biosecurity/) — the twin lines of defence in the laboratory and the loft
+- [PCR Testing Guide](https://health.senopigeon.com/en/guides/pcr-testing/) — principles, workflow and quality control system
+- [Biosecurity Guide](https://health.senopigeon.com/en/guides/biosecurity/) — the twin lines of defence in the laboratory and the loft

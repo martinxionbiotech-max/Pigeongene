@@ -52,5 +52,5 @@ All four conditions should be met:
 
 - [Pathogen testing for racing pigeons](/en/pathogen-testing/) — 12-pathogen qPCR panel
 - [Sampling guide](/en/sampling/) — how to collect and ship samples
-- [Biosecurity guide](https://health.senopigeon.com/guides/biosecurity/) — health knowledge base
-- [Pigeon circovirus](https://health.senopigeon.com/diseases/ge-yuanhuan-bingdu/) — immunosuppressive pathogen explained
+- [Biosecurity guide](https://health.senopigeon.com/en/guides/biosecurity/) — health knowledge base
+- [Pigeon circovirus](https://health.senopigeon.com/en/diseases/ge-yuanhuan-bingdu/) — immunosuppressive pathogen explained
